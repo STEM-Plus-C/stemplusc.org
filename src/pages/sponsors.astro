@@ -93,7 +93,7 @@ const hasAnySponsors = founding.length > 0 || premium.length > 0 || grand.length
     <div class="max-w-6xl mx-auto px-4">
       {hasAnySponsors ? (
         <div class="space-y-16">
-          {founding.length > 0 && (
+          {(
             <div>
               <div class="flex items-center gap-3 mb-8">
                 <div class="w-8 h-8 bg-linear-to-br from-yellow-400 to-amber-600 rounded-full"></div>
@@ -116,11 +116,18 @@ const hasAnySponsors = founding.length > 0 || premium.length > 0 || grand.length
                     )}
                   </div>
                 ))}
+                <a
+                  href="/contact"
+                  class={`group bg-white p-8 rounded-xl border-2 border-dashed border-amber-300 flex flex-col items-center justify-center text-center min-h-[150px] transition-colors hover:border-amber-500 hover:bg-amber-50 ${founding.length === 0 ? "sm:col-span-2" : ""}`}
+                >
+                  <span class="text-base font-semibold text-steel group-hover:text-navy">This could be you</span>
+                  <span class="text-sm text-steel-light mt-1">Founding Sponsor · $5,000+</span>
+                </a>
               </div>
             </div>
           )}
 
-          {premium.length > 0 && (
+          {(
             <div>
               <div class="flex items-center gap-3 mb-8">
                 <div class="w-8 h-8 bg-linear-to-br from-purple-500 to-purple-700 rounded-full"></div>
@@ -143,11 +150,18 @@ const hasAnySponsors = founding.length > 0 || premium.length > 0 || grand.length
                     )}
                   </div>
                 ))}
+                <a
+                  href="/contact"
+                  class={`group bg-white p-6 rounded-xl border-2 border-dashed border-purple-200 flex flex-col items-center justify-center text-center min-h-[120px] transition-colors hover:border-purple-500 hover:bg-purple-50 ${premium.length === 0 ? "sm:col-span-2" : ""}`}
+                >
+                  <span class="text-sm font-semibold text-steel group-hover:text-navy">This could be you</span>
+                  <span class="text-xs text-steel-light mt-1">Premium Sponsor · $2,000+</span>
+                </a>
               </div>
             </div>
           )}
 
-          {grand.length > 0 && (
+          {(
             <div>
               <div class="flex items-center gap-3 mb-8">
                 <div class="w-8 h-8 bg-linear-to-br from-brand-blue to-blue-600 rounded-full"></div>
@@ -170,11 +184,18 @@ const hasAnySponsors = founding.length > 0 || premium.length > 0 || grand.length
                     )}
                   </div>
                 ))}
+                <a
+                  href="/contact"
+                  class={`group bg-white p-4 rounded-lg border-2 border-dashed border-blue-200 flex flex-col items-center justify-center text-center min-h-[100px] transition-colors hover:border-brand-blue hover:bg-blue-50 ${grand.length === 0 ? "sm:col-span-2" : ""}`}
+                >
+                  <span class="text-sm font-semibold text-steel group-hover:text-navy">This could be you</span>
+                  <span class="text-xs text-steel-light mt-1">Grand Sponsor · $1,000+</span>
+                </a>
               </div>
             </div>
           )}
 
-          {teamSponsors.length > 0 && (
+          {(
             <div>
               <div class="flex items-center gap-3 mb-8">
                 <div class="w-8 h-8 bg-linear-to-br from-gray-400 to-gray-600 rounded-full"></div>
@@ -197,6 +218,13 @@ const hasAnySponsors = founding.length > 0 || premium.length > 0 || grand.length
                     )}
                   </div>
                 ))}
+                <a
+                  href="/contact"
+                  class={`group bg-white p-4 rounded-lg border-2 border-dashed border-gray-300 flex flex-col items-center justify-center text-center min-h-[80px] transition-colors hover:border-steel hover:bg-gray-50 ${teamSponsors.length === 0 ? "sm:col-span-2" : ""}`}
+                >
+                  <span class="text-xs font-semibold text-steel group-hover:text-navy">This could be you</span>
+                  <span class="text-xs text-steel-light mt-1">Team Sponsor · $500+</span>
+                </a>
               </div>
             </div>
           )}
