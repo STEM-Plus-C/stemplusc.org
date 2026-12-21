@@ -317,10 +317,12 @@ Two consequences, both deliberate:
 
 - **Ask for grade, not date of birth.** Grade determines team placement. A DOB
   field manufactures the "actual knowledge of under-13" trigger for no
-  operational gain.
-- **Student email and phone are optional**, and hidden entirely for younger
-  students by conditional logic (below). For emergencies you need a reliable
-  adult. Collect less.
+  operational gain. The Samurai form (grades 9–12) asks for the birthday's month
+  and day only, never the year. The Jedi form does not ask at all.
+- **Student email and phone are optional on the Jedi form**, and hidden entirely
+  for younger students by conditional logic (below). For emergencies you need a
+  reliable adult. Collect less. They are required on the Samurai form, because
+  team communication goes to the student directly.
 
 ## Jotform form build sheet
 
@@ -339,8 +341,10 @@ one set of names serves both the API path and the export-a-spreadsheet path.
 | `student_first` | Short text | Yes | Prefilled from FIRST; legal first name |
 | `student_last` | Short text | Yes | Prefilled from FIRST |
 | `student_grade` | Dropdown | Yes | 6–12 — drives the conditional logic |
-| `student_email` | Email | No | Hidden when grade is 6–7 |
-| `student_phone` | Phone | No | Hidden when grade is 6–7 |
+| `student_email` | Email | Samurai only | Hidden when grade is 6–7 |
+| `student_phone` | Phone | Samurai only | Hidden when grade is 6–7 |
+| `student_birth_month` | Dropdown | Samurai only | Not on the Jedi form |
+| `student_birth_day` | Dropdown | Samurai only | Not on the Jedi form; never ask the year |
 | `parent1_first` | Short text | Yes | |
 | `parent1_last` | Short text | Yes | |
 | `parent1_email` | Email | Yes | Prefilled from FIRST |
@@ -399,7 +403,7 @@ Configure the form for **two signers** via Jotform Sign:
 | Signer | Signs | Notes |
 |---|---|---|
 | Parent/guardian | Team Agreement + Consent, Assumption of Risk, Release & Emergency Authorization | Completes every data field |
-| Student | Acknowledgment of the safety rules | Signature only — no data entry |
+| Student | Team Agreement + acknowledgment of the safety rules | Signature only — no data entry |
 
 The published documents live at
 [stemplusc.org/policies](https://stemplusc.org/policies); link them from the
